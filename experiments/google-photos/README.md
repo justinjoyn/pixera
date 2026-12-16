@@ -2,7 +2,7 @@
 
 Use this standalone Go tool for [Pixera issue #3](https://github.com/justinjoyn/pixera/issues/3). It tests the official Google Photos Library API. It cannot search an entire account for existing photos. An upload can send every byte even when the Google Photos UI ultimately shows one item.
 
-**Use a dedicated, disposable test account and synthetic media only.** Live uploads consume bandwidth, quota and possibly storage. The tool has no delete or cleanup command. Never give anyone your credentials or browser session.
+**Use a dedicated, disposable test account and synthetic media only.** Live uploads consume bandwidth, quota and possibly storage. A submission may change the quality of an existing Storage Saver item or cause binned content to reappear. The tool has no delete or cleanup command. Never give anyone your credentials or browser session.
 
 **Quick links** · [Windows setup](#windows-setup-with-wsl-2) · [Google Cloud costs and quotas](#google-cloud-costs-and-quotas)
 
@@ -12,7 +12,7 @@ On macOS or Linux, go straight to [Build the tool](#build-the-tool). On Windows,
 
 ### Windows setup with WSL 2
 
-Use Ubuntu in [Windows Subsystem for Linux](https://learn.microsoft.com/windows/wsl/install). The tool checks Unix file permissions on credentials and state. Keep these files in your Ubuntu home directory. Native PowerShell execution and the WSL browser callback have not been validated on Windows.
+Use Ubuntu in [Windows Subsystem for Linux](https://learn.microsoft.com/windows/wsl/install). The tool checks Unix file permissions on credentials and state. Keep these files in your Ubuntu home directory. The December 2026 trials completed browser sign-in from an Ubuntu WSL setup. Native PowerShell execution remains untested.
 
 1. Open **PowerShell as Administrator** and install Ubuntu. Skip installation if you already have Ubuntu on WSL 2.
 
@@ -153,8 +153,21 @@ Choose a fresh, visually distinct fixture for each independent trial. Keep the *
 | D06 | Web, D06.jpg | metadata.jpg with a metadata-only edit | Different bytes, same pixels |
 | D07 | Web, D07.jpg | compressed.jpg after re-encoding | Recompressed variant |
 | D08 | Web, D08.mp4 | Same MP4 | Video processing and visible count |
-| D09 | Web with Storage Saver | Original D09.jpg | Quality difference, if any. Restore the test setting afterwards. |
+| D09 | Web with Storage Saver and a large JPEG | Same full-resolution source | Quality difference, if any. Restore the test setting afterwards. |
 | D10 | Optional disposable fixture already in the bin | Identical D10.jpg | Observe reappearance only if separately authorised. Otherwise leave untested. |
+
+### Reproducing the December 2026 trials
+
+The [live results](../../docs/research/google-photos-integration.md#live-results) record variations on this matrix. Use these controls to distinguish a repeated submission from a newly created item.
+
+- **D03 and D04.** Record the count after the second upload separately for each route. For D04, check the first client's receipt both before and after the second client's submission.
+- **D05.** Verify the first item in the UI before submitting the rename. F05 and F06 were renamed copies of D01 and D02 respectively. Record the initial and final counts, names, attribution and whether the returned ID matched the earlier receipt.
+- **D06 and D07.** In the live runs each pair shared a filename. Put a copy of the unmodified source in a separate folder for the web upload, named `metadata.jpg` or `compressed.jpg` to match the tool's variant. Keep separate controls for metadata and recompression.
+- **D08 and R01.** The live runs used 1920 × 1080 H.264/AAC MP4 files with embedded UTC timestamps. D08 was a 10-second web import first. R01 was a fresh 60-second API upload. The shorter examples below exercise the same workflows with different media.
+- **D09.** Use two distinct images larger than 16 MP. The live case used a 6000 × 4000 JPEG. Confirm Storage Saver reduced both images before changing backup quality. After switching to Original quality, leave one untouched and submit only the other original. Check both at the same intervals. Compare dimensions, quality, visible counts and downloaded hashes before and after. Restore the test setting and avoid library-wide compression.
+- **D10.** Only use a separately authorised disposable test item. Compare the active item and the bin after refreshing both views. Record whether their identifiers differ without publishing the identifiers. Leave the bin intact.
+
+### Independent projects and variant fixtures
 
 For D04, repeat the Cloud setup in a **second project** with the same test user. A second client in the original project is an insufficient control. For example, after downloading the second Desktop JSON, run the following in a subshell so subsequent commands use Lab A.
 
@@ -179,11 +192,11 @@ F="$PIXERA_LAB_DIR/fixtures"
 cp "$F/D05.jpg" "$F/renamed.jpg"
 exiftool -o "$F/metadata.jpg" -EXIF:DateTimeOriginal="2025:04:05 08:34:05" \
   -EXIF:OffsetTimeOriginal="+05:30" "$F/D06.jpg"
-ffmpeg -n -i "$F/D07.jpg" -q:v 18 "$F/compressed.jpg"
+ffmpeg -n -i "$F/D07.jpg" -map_metadata -1 -q:v 18 -frames:v 1 -update 1 "$F/compressed.jpg"
 ffmpeg -n -f lavfi -i testsrc2=size=640x360:rate=24 -t 4 -c:v libx264 "$F/D08.mp4"
 ```
 
-For example, after the web import of D06.jpg, use `"$LAB" upload --live --case D06 --file metadata.jpg`. Substitute the case and filename for each remaining row. Repeat controls with new fixtures and record the repetition count.
+For example, after importing the unmodified D06 fixture through the web UI, use `"$LAB" upload --live --case D06 --file metadata.jpg`. Substitute the case and filename for each remaining row. Repeat controls with new fixtures and record the repetition count.
 
 ### Fidelity and processing
 

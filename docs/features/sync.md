@@ -27,6 +27,10 @@ Apply these rules in order. Every report should explain the decision for each ca
 
 **Strict mode may hold every new file** if the provider lacks reliable discovery. Absence from Pixera's catalogue or its app-created media list is insufficient. A separate mode may allow uploading unknown items only after cross-app tests support same-byte deduplication and the operator explicitly accepts extra bandwidth and possible duplicates. Authentication errors, failed requests and uncertain commits must never silently trigger fallback.
 
+The [live trials](../research/google-photos-integration.md#live-results) show why the preview must explain the limits of a receipt. An acknowledged item can return HTTP 404 to the submitting client. Keep the receipt, report current accessibility as unknown and never schedule another upload solely because of that response. Track verified byte identity separately from the displayed quality label.
+
+Before any opt-in transfer, explain that submitting an original may affect an existing Storage Saver item and storage use. A file previously moved to the bin may reappear in the library, particularly on a first scan with no receipt. Treat known intentional removals as a reason to hold. A lower-quality or visually similar copy alone cannot establish coverage of the original.
+
 ### Transfer and recover
 
 - A dry run may perform authorised reads. It must send zero media bytes, create no remote items and leave no jobs eligible for automatic upload.
@@ -43,6 +47,7 @@ Apply these rules in order. Every report should explain the decision for each ca
 | Same file renamed after restart | Zero repeat transfer for the recorded account. |
 | A second account uses the same directory in a separate deployment | No success inferred from the first account. |
 | Local file removed or cloud item intentionally binned | No propagated deletion or automatic restoration from an existing receipt. |
+| Acknowledged creation followed by HTTP 404 | Retain the receipt, report verification unavailable and send no further bytes for that account and content. |
 | Lost response after creation | No blind retry and no false success. |
 | NAS disconnects mid-scan | Report incomplete coverage, preserve receipts and retry safely. |
 
