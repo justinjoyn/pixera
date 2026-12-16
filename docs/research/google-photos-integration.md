@@ -14,6 +14,14 @@
 
 [Google Photos Web Client](https://github.com/xob0t/google_photos_web_client) is another unofficial lead. No parity or support guarantee is assumed. Review [provider policy](https://developers.google.com/photos/support/api-policy), licences, authentication risks and maintenance costs before considering any optional adapter. Do not ask operators to export browser credentials. No unofficial integration is enabled by this design.
 
+## Experiment status · 16 December 2026
+
+The [standalone Go tool and trial matrix](../../experiments/google-photos/README.md) cover [issue #3](https://github.com/justinjoyn/pixera/issues/3). The production feasibility decision in [issue #4](https://github.com/justinjoyn/pixera/issues/4) remains blocked on live evidence.
+
+**Offline observations.** Local tests with Go 1.26.12 and a fake HTTP transport exercised a 9 MiB synthetic upload. The mock accepted 8 MiB before interruption and 1 MiB after an offset query. A lost creation response left the job held across subsequent attempts. Mock tests also exercised quota and service errors, expiry, account mismatch and video processing states. These outcomes describe the harness only.
+
+**Live trials outstanding.** OAuth consent, refresh longevity and revocation, actual session recovery, web, mobile and independent app imports, media fidelity, capture times, video readiness and visible duplicate counts remain untested. Record dated trials with the guide's reporting template. Never infer server behaviour from the mock.
+
 ## Experiment plan
 
 Use a dedicated account and disposable fixtures. Record date, client version, account setup without identifiers, sample type, expected and observed outcomes, repeat count and any limitations. Keep credentials, real photos and private identifiers out of the repository.

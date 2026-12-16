@@ -1,6 +1,23 @@
 # Development
 
-The current repository has documentation and a Python 3.10+ standard-library checker. Go is the planned application language. There is no application build yet.
+The repository includes a Python 3.10+ standard-library documentation checker and an isolated Go 1.26 [Google Photos experiment](../../experiments/google-photos/README.md). There is no Sync application build yet.
+
+## Verify the standalone experiment
+
+Run these checks from the repository root. The race detector needs a supported host and C compiler. The first build downloads dependencies. All tests use local fixtures and fake HTTP responses.
+
+```sh
+cd experiments/google-photos
+go mod download
+go mod verify
+gofmt -l .
+go vet ./...
+go test -race ./...
+go build -o /dev/null .
+cd ../..
+```
+
+Expect no filenames from gofmt. Follow the experiment guide for an explicitly authorised live trial on a dedicated account. Keep OAuth client files, account state and test media outside the checkout. CI only runs the offline checks.
 
 ## Verify a change
 

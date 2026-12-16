@@ -2,7 +2,7 @@
 
 Pixera is a self-hosted toolkit for keeping personal photo and video libraries complete, organised and consistent across local storage and cloud services.
 
-**Planning stage.** The repository contains the project design and documentation checks. There is no installable Sync release yet.
+**Planning stage.** The repository contains the project design, documentation checks and an isolated [Google Photos test tool](experiments/google-photos/README.md). There is no installable Sync release yet.
 
 ## The first workflow
 

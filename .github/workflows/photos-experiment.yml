@@ -1,0 +1,31 @@
+name: Google Photos experiment (offline)
+on:
+  push:
+    branches: [main]
+    paths: ['experiments/google-photos/**', '.github/workflows/photos-experiment.yml']
+  pull_request:
+    paths: ['experiments/google-photos/**', '.github/workflows/photos-experiment.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: experiments/google-photos
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: experiments/google-photos/go.mod
+          cache-dependency-path: experiments/google-photos/go.sum
+      - run: go mod download && go mod verify
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test -race ./...
+      - run: go build -o /dev/null .
