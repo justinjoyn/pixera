@@ -1,0 +1,29 @@
+name: Documentation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check documentation and change impact
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_DESCRIPTION: ${{ github.event.pull_request.body }}
+        run: |
+          if [[ "$BASE_SHA" =~ ^0+$ ]]; then
+            python3 scripts/check_docs.py
+          else
+            python3 scripts/check_docs.py --base "$BASE_SHA"
+          fi
