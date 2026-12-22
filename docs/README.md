@@ -9,7 +9,7 @@ Start with the [project overview](../README.md). Each question below has one pri
 | What behaviour should a feature provide? | [Sync](features/sync.md), [deduplication](features/deduplication.md), [metadata](features/metadata.md), [reconciliation](features/reconciliation.md) |
 | How do components fit together? | [Architecture](ARCHITECTURE.md) |
 | Why was a technical choice made? | [Decision records](decisions/README.md) |
-| What evidence supports Google Photos integration? | [Integration research](research/google-photos-integration.md) |
+| What evidence supports Google Photos integration? | [Upload trials](research/google-photos-integration.md) and [remote hash matching](research/google-photos-hash-matching.md) |
 | How do I test the Google Photos assumptions? | [Standalone experiment and local setup](../experiments/google-photos/README.md) |
 | How will I run it? | [Installation](guides/installation.md) and [configuration](guides/configuration.md) |
 | How do I contribute? | [Development](guides/development.md), [contributor rules](../CONTRIBUTING.md) and [agent instructions](../AGENTS.md) |

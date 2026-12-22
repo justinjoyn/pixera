@@ -31,6 +31,8 @@ The [live trials](../research/google-photos-integration.md#live-results) show wh
 
 Before any opt-in transfer, explain that submitting an original may affect an existing Storage Saver item and storage use. A file previously moved to the bin may reappear in the library, particularly on a first scan with no receipt. Treat known intentional removals as a reason to hold. A lower-quality or visually similar copy alone cannot establish coverage of the original.
 
+The [remote hash review](../research/google-photos-hash-matching.md) found no supported way to establish absence with the website lookup. A web hash hit alone leaves ownership, availability and original quality unresolved. The [proposed decision](../decisions/0007-remote-hash-evidence.md) keeps this lookup out of v0.1.
+
 ### Transfer and recover
 
 - A dry run may perform authorised reads. It must send zero media bytes, create no remote items and leave no jobs eligible for automatic upload.

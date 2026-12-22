@@ -4,7 +4,7 @@ The sequence below expresses priorities and dependencies. Only Sync has a define
 
 | Stage | Status | Outcome and dependency |
 | --- | --- | --- |
-| Google Photos feasibility | In progress | [Initial live trials](research/google-photos-integration.md#live-results) cover duplicate submissions and resumable transfers. Pre-upload absence checks and the [mode decision](https://github.com/justinjoyn/pixera/issues/4) remain open. |
+| Google Photos feasibility | In progress | [Initial live trials](research/google-photos-integration.md#live-results) cover duplicate submissions and resumable transfers. The [web hash review](research/google-photos-hash-matching.md) found no reliable absence check. The [mode decision](https://github.com/justinjoyn/pixera/issues/4) remains open. |
 | v0.1 · [Sync](features/sync.md) | Planned | A self-hosted, scheduled camera-folder uploader with a dry run, receipts, safe retries and explicit limits. [Tracking issue #1](https://github.com/justinjoyn/pixera/issues/1). |
 | Cross-library inventory | Proposed | Extend the local catalogue to represent remote observations with provenance, owner, scope and freshness. |
 | [Duplicate review](features/deduplication.md) | Proposed | Use the inventory to identify exact copies and separately group similar media for review. |

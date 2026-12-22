@@ -8,6 +8,7 @@ Each record captures one consequential choice. Acceptance records intent. See th
 - [0004 · Isolate provider capabilities](0004-providers.md)
 - [0005 · Protect originals and independent backups](0005-originals.md)
 - [0006 · Separate discovery from upload](0006-discovery-and-upload.md)
+- [0007 · Treat unofficial Google Photos hash matches as candidates](0007-remote-hash-evidence.md) (proposed)
 
 ## Adding a decision
 
