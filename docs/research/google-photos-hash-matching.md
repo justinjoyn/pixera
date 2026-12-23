@@ -48,6 +48,8 @@ The [live upload trials](google-photos-integration.md#live-results) used the off
 | Can we reuse the source? | [Toolkit](https://github.com/xob0t/Google-Photos-Toolkit/blob/34c8dbad4c16de839856b2c210528268a17c195c/LICENSE) and [Web Client](https://github.com/xob0t/google_photos_web_client/blob/3ad4336b7c28b0562a473291b3eb0226ec82cd76/LICENCE) both carry MIT licences. Retain copyright and licence notices in copies or substantial portions. Neither licence grants access to Google services. No upstream code or dependency was added. |
 | Is a deployment permitted? | Unresolved. This environment returned HTTP 403 when retrieving the current [Google API terms](https://developers.google.com/terms), [Photos API policy](https://developers.google.com/photos/support/api-policy), [authorisation guide](https://developers.google.com/photos/overview/authorization) and [quotas](https://developers.google.com/photos/overview/api-limits-quotas). Review current terms, the intended backup use case, approved access methods and data handling before any trial. Do not infer permission from source availability or a user's consent alone. |
 
+The [22 December policy review](google-photos-policy.md) found an explicit restriction on undocumented access in archived Google policy. Exclude live web lookups unless Google expressly permits this access.
+
 ## What could change the recommendation?
 
 Start with an offline comparison against an operator-supplied export containing originals. Stream SHA-256 locally, record export date, destination and scope, and label exact matches as historical evidence. Missing entries and transformed exports leave coverage unknown. This can help review a first import without collecting browser credentials.

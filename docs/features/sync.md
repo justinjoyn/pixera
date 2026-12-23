@@ -33,6 +33,8 @@ Before any opt-in transfer, explain that submitting an original may affect an ex
 
 The [remote hash review](../research/google-photos-hash-matching.md) found no supported way to establish absence with the website lookup. A web hash hit alone leaves ownership, availability and original quality unresolved. The [proposed decision](../decisions/0007-remote-hash-evidence.md) keeps this lookup out of v0.1.
 
+The [policy review](../research/google-photos-policy.md) identifies personal imports through the official API as a candidate for further validation. Production uploads remain on hold. Authorising one import must never implicitly enable future scheduled transfers.
+
 ### Transfer and recover
 
 - A dry run may perform authorised reads. It must send zero media bytes, create no remote items and leave no jobs eligible for automatic upload.
